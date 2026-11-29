@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    :root { color-scheme: dark; }
+    body { width: 340px; margin: 0; padding: 16px; font: 13px/1.5 system-ui, sans-serif;
+           background: #0a0a0f; color: #e4e4e7; }
+    h1 { font-size: 14px; font-weight: 600; margin: 0 0 2px; display: flex; align-items: center; gap: 8px; }
+    h1::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #22d3ee;
+                 box-shadow: 0 0 8px #22d3ee; }
+    .sub { color: #71717a; font-size: 11px; margin-bottom: 12px; }
+    label { display: block; font-size: 11px; color: #a1a1aa; margin: 8px 0 3px; }
+    input, select { width: 100%; box-sizing: border-box; background: #18181b; border: 1px solid #27272a;
+                    border-radius: 8px; color: #e4e4e7; padding: 7px 9px; font-size: 12px; outline: none; }
+    input:focus { border-color: #22d3ee66; }
+    button { width: 100%; margin-top: 12px; padding: 9px; border: 0; border-radius: 8px; cursor: pointer;
+             background: linear-gradient(135deg, #6366f1, #22d3ee); color: #fff; font-weight: 600; font-size: 12px; }
+    button:disabled { opacity: .5; cursor: default; }
+    .ghost { background: transparent; border: 1px solid #27272a; margin-top: 8px; }
+    #status { margin-top: 10px; font-size: 11px; min-height: 16px; }
+    .ok { color: #34d399; } .err { color: #f87171; } .info { color: #71717a; }
+    details { margin-top: 12px; font-size: 11px; color: #71717a; }
+    summary { cursor: pointer; }
+    #profile { background: #18181b; border: 1px solid #27272a; border-radius: 8px; padding: 9px;
+               margin-top: 12px; font-size: 11px; }
+    #profile b { color: #fff; }
+  </style>
+</head>
+<body>
+  <h1>CogniReach Capture</h1>
+  <p class="sub">Send this profile to your pipeline</p>
+
+  <div id="profile" hidden>
+    <b id="p-name"></b><br>
+    <span id="p-title" style="color:#a1a1aa"></span><br>
+    <span id="p-company" style="color:#22d3ee"></span>
+  </div>
+
+  <label>Campaign</label>
+  <select id="campaign"><option value="">Loading…</option></select>
+
+  <button id="capture" disabled>Capture lead</button>
+  <div id="status" class="info"></div>
+
+  <details>
+    <summary>Connection settings</summary>
+    <label>API base URL</label>
+    <input id="api" placeholder="http://localhost:8010">
+    <label>API key (crk_…)</label>
+    <input id="key" type="password" placeholder="crk_…">
+    <button id="save" class="ghost">Save settings</button>
+  </details>
+
+  <script src="popup.js"></script>
+</body>
+</html>

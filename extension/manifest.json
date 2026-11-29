@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "CogniReach Lead Capture",
+  "version": "1.0.0",
+  "description": "One-click LinkedIn → CogniReach pipeline. Captures the profile you're viewing and queues it for enrichment.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["http://localhost:8010/*", "https://*/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Capture lead to CogniReach"
+  }
+}

@@ -1,0 +1,222 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- theme palettes ------------------------------------------------
+   data-theme="light"   — white surfaces, dark text (default)
+   data-theme="slate"   — dim gray, same dark-text styling as midnight
+   data-theme="midnight"— original dark luxury theme                    */
+:root,
+[data-theme="midnight"] {
+  color-scheme: dark;
+  --void-rgb: 5 6 10;
+  --obsidian-rgb: 10 11 16;
+  --panel: rgba(255, 255, 255, 0.03);
+  --hairline: rgba(255, 255, 255, 0.08);
+  --fg: #e7e9f0;
+}
+[data-theme="slate"] {
+  color-scheme: dark;
+  --void-rgb: 23 26 33;
+  --obsidian-rgb: 31 34 44;
+  --panel: rgba(255, 255, 255, 0.045);
+  --hairline: rgba(255, 255, 255, 0.10);
+  --fg: #e7e9f0;
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --void-rgb: 244 246 251;
+  --obsidian-rgb: 255 255 255;
+  --panel: rgba(255, 255, 255, 0.85);
+  --hairline: rgba(15, 23, 42, 0.12);
+  --fg: #16181d;
+}
+
+html,
+body {
+  background: rgb(var(--void-rgb));
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(124, 108, 248, 0.35);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+}
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.18);
+}
+
+/* ---- light-theme utility remaps -------------------------------------
+   Dark styling is the unscoped default; every literal palette class the
+   UI uses gets a readable light-mode equivalent under [data-theme=light]. */
+[data-theme="light"] .text-white { color: #0b0d14; }
+[data-theme="light"] .text-zinc-100 { color: #16181d; }
+[data-theme="light"] .text-zinc-200 { color: #27272a; }
+[data-theme="light"] .text-zinc-300 { color: #3f3f46; }
+[data-theme="light"] .text-zinc-400 { color: #52525b; }
+[data-theme="light"] .text-zinc-500 { color: #64748b; }
+[data-theme="light"] .text-zinc-600 { color: #8a94a6; }
+
+/* accent texts — 300/200 variants are too pale on white, deepen them */
+[data-theme="light"] .text-cyan-300,
+[data-theme="light"] .text-cyan-200 { color: #0e7490; }
+[data-theme="light"] .text-emerald-300,
+[data-theme="light"] .text-emerald-200 { color: #047857; }
+[data-theme="light"] .text-emerald-400 { color: #059669; }
+[data-theme="light"] .text-amber-300,
+[data-theme="light"] .text-amber-200 { color: #b45309; }
+[data-theme="light"] .text-red-300,
+[data-theme="light"] .text-red-200 { color: #dc2626; }
+[data-theme="light"] .text-red-400 { color: #dc2626; }
+[data-theme="light"] .text-violet-300,
+[data-theme="light"] .text-violet-200 { color: #6d28d9; }
+[data-theme="light"] .text-accent-soft { color: #6355e8; }
+
+/* white text sitting ON accent gradients must stay white (GlowButton,
+   avatar chips, selected pills) */
+[data-theme="light"] .bg-gradient-to-r .text-white,
+[data-theme="light"] .bg-gradient-to-br .text-white,
+[data-theme="light"] .from-accent .text-white,
+[data-theme="light"] .bg-accent\/20 .text-white { color: #ffffff; }
+
+/* translucent white overlays → soft dark washes on light surfaces */
+[data-theme="light"] .bg-white\/\[0\.01\] { background-color: rgba(15, 23, 42, 0.02); }
+[data-theme="light"] .bg-white\/\[0\.02\],
+[data-theme="light"] .bg-white\/\[0\.03\],
+[data-theme="light"] .bg-white\/\[0\.04\] { background-color: rgba(15, 23, 42, 0.035); }
+[data-theme="light"] .bg-white\/\[0\.05\],
+[data-theme="light"] .bg-white\/5 { background-color: rgba(15, 23, 42, 0.06); }
+[data-theme="light"] .bg-white\/10 { background-color: rgba(15, 23, 42, 0.09); }
+[data-theme="light"] .bg-white\/\[0\.08\] { background-color: rgba(15, 23, 42, 0.07); }
+[data-theme="light"] .bg-black\/60 { background-color: rgba(241, 245, 249, 0.75); }
+[data-theme="light"] .bg-black\/50 { background-color: rgba(241, 245, 249, 0.7); }
+[data-theme="light"] .bg-black\/40 { background-color: rgba(241, 245, 249, 0.6); }
+[data-theme="light"] .bg-zinc-800\/40,
+[data-theme="light"] .bg-zinc-800\/50,
+[data-theme="light"] .bg-zinc-800\/60,
+[data-theme="light"] .bg-zinc-800,
+[data-theme="light"] .bg-zinc-900,
+[data-theme="light"] .bg-zinc-900\/40,
+[data-theme="light"] .bg-zinc-900\/50,
+[data-theme="light"] .bg-zinc-900\/80,
+[data-theme="light"] .bg-zinc-950 { background-color: #f1f4f9; }
+[data-theme="light"] .bg-zinc-500\/10 { background-color: rgba(15, 23, 42, 0.06); }
+
+/* borders */
+[data-theme="light"] .border-white\/10 { border-color: rgba(15, 23, 42, 0.10); }
+[data-theme="light"] .border-white\/20,
+[data-theme="light"] .border-white\/15 { border-color: rgba(15, 23, 42, 0.16); }
+[data-theme="light"] .border-white\/5 { border-color: rgba(15, 23, 42, 0.06); }
+[data-theme="light"] .border-zinc-500,
+[data-theme="light"] .border-zinc-500\/40,
+[data-theme="light"] .border-zinc-600,
+[data-theme="light"] .border-zinc-700,
+[data-theme="light"] .border-zinc-800,
+[data-theme="light"] .border-zinc-800\/60,
+[data-theme="light"] .border-zinc-900 { border-color: #d4d8e2; }
+[data-theme="light"] .hover\:border-white\/20:hover { border-color: rgba(15, 23, 42, 0.18); }
+[data-theme="light"] .hover\:border-zinc-500:hover { border-color: #b6bdcc; }
+[data-theme="light"] .hover\:bg-white\/\[0\.05\]:hover,
+[data-theme="light"] .hover\:bg-white\/5:hover { background-color: rgba(15, 23, 42, 0.05); }
+[data-theme="light"] .hover\:bg-zinc-800\/60:hover,
+[data-theme="light"] .hover\:bg-zinc-900\/40:hover { background-color: rgba(15, 23, 42, 0.05); }
+[data-theme="light"] .hover\:text-zinc-300:hover { color: #3f3f46; }
+[data-theme="light"] .hover\:text-white:hover { color: #0b0d14; }
+
+/* dividers */
+[data-theme="light"] .divide-zinc-800\/60 > * + *,
+[data-theme="light"] .divide-zinc-800 > * + * { border-color: #d4d8e2; }
+
+/* hover/group-hover variants are distinct classes — remap them too or the
+   text goes white-on-white in light theme */
+[data-theme="light"] .hover\:text-zinc-100:hover { color: #16181d; }
+[data-theme="light"] .hover\:text-zinc-200:hover { color: #27272a; }
+[data-theme="light"] .hover\:text-zinc-400:hover { color: #52525b; }
+[data-theme="light"] .group:hover .group-hover\:text-zinc-100 { color: #16181d; }
+[data-theme="light"] .group:hover .group-hover\:text-zinc-200 { color: #27272a; }
+[data-theme="light"] .group:hover .group-hover\:text-zinc-300 { color: #3f3f46; }
+[data-theme="light"] .group:hover .group-hover\:text-zinc-400 { color: #52525b; }
+[data-theme="light"] .group:hover .group-hover\:text-white { color: #0b0d14; }
+
+/* placeholders */
+[data-theme="light"] .placeholder-zinc-500::placeholder,
+[data-theme="light"] .placeholder-zinc-600::placeholder { color: #94a3b8; }
+
+/* dividers */
+[data-theme="light"] .divide-hairline > * + * { border-color: var(--hairline); }
+
+/* decorative backgrounds — white grid lines/glows flip to faint dark */
+[data-theme="light"] .bg-grid-fade {
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+}
+[data-theme="light"] .bg-radial-fade {
+  background-image: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(124, 108, 248, 0.10), transparent);
+}
+[data-theme="light"] .text-gradient {
+  background-image: linear-gradient(120deg, #4338ca 0%, #7c6cf8 45%, #0e7490 100%);
+}
+[data-theme="light"] .shadow-glow,
+[data-theme="light"] .shadow-glow-sm,
+[data-theme="light"] .shadow-glow-cyan {
+  box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.18);
+}
+[data-theme="light"] .glass { box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06); }
+[data-theme="light"] .glass-hover:hover {
+  border-color: rgba(15, 23, 42, 0.18);
+  background-color: #ffffff;
+}
+
+@layer components {
+  .glass {
+    @apply rounded-2xl border border-hairline bg-panel backdrop-blur-xl;
+  }
+  .glass-hover {
+    @apply transition-all duration-300 hover:border-white/20 hover:bg-white/[0.05];
+  }
+  .glow-border {
+    position: relative;
+  }
+  .glow-border::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(124,108,248,0.6), rgba(34,211,238,0.25), transparent 60%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(120deg, #c7c2ff 0%, #7c6cf8 45%, #22d3ee 100%);
+  }
+  .terminal-scroll {
+    scrollbar-width: thin;
+  }
+}
+
+/* ---------- readability floor: no rendered text below 11pt (~14.67px) ----------
+   Matches every Tailwind size class below the floor, including responsive/
+   state variants (sm:text-xs, placeholder:text-[10px], ...) via substring. */
+[class*="text-xs"], [class*="text-sm"],
+[class*="text-[9px]"], [class*="text-[10px]"], [class*="text-[11px]"],
+[class*="text-[12px]"], [class*="text-[13px]"] {
+  font-size: 14.67px !important;
+}

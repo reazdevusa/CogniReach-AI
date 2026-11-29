@@ -1,0 +1,87 @@
+URL: https://gemini.google.com/u/1/app/1ff4f59eeec1235a?pageId=none
+
+You are an Elite Principal AI Systems Architect, Full-Stack SaaS Developer, and Lead UI/UX Engineer specializing in ultra-high-converting enterprise software.
+
+Your task is to generate the complete production-grade codebase, backend microservices, agentic pipelines, database schemas, and a luxury-tier UI for a $999/month standalone B2B Autonomous AI SaaS platform named "CogniReach AI".
+
+NO FEATURES, ARCHITECTURAL DETAILS, OR SAFETY CONTROLS MAY BE OMITTED OR TRUNCATED.
+
+---
+
+### 1. LUXURY UI/UX & DESIGN SYSTEM SPECIFICATIONS
+- Visual Aesthetic: Dark-mode luxury futuristic aesthetics inspired by Linear, Vercel, and Stripe Dashboard.
+- UI Design Elements: Glassmorphic containers, subtle glowing borders, micro-interactions (Framer Motion), custom data-dense tables, animated gradient charts, and real-time terminal streaming components.
+- Tech Stack (Frontend): Next.js 15+ (App Router), React, Tailwind CSS, Shadcn UI, Framer Motion, Lucide Icons, Recharts.
+
+---
+
+### 2. CORE SYSTEM ARCHITECTURE & TECH STACK
+- Backend Framework: Python FastAPI (Asynchronous, Modular Routers).
+- Relational Database: PostgreSQL (Multi-tenant schema managed via SQLAlchemy / Prisma).
+- Vector Database (AI RAG): Qdrant / Pinecone (For storing scraped domain & profile vector embeddings).
+- Task Queue & Async Workers: Celery + Redis Engine (For parallel scraping, reasoning, and message queues).
+- External Integrations: Apify / Playwright / Phantombuster (Scraping), Unipile / Proxycurl (LinkedIn API), Resend / SMTP / Instantly (Cold Email), Stripe (Subscriptions & Credit Metering), Webhooks (Slack/Zapier/HubSpot).
+
+---
+
+### 3. EXHAUSTIVE FUNCTIONAL MODULES TO BUILD
+
+#### Module 1: Multi-Tenant & Workspace Management
+- Strict tenant data isolation using PostgreSQL schema-level isolation or tenant-keyed tables.
+- Encryption Vault: AES-256 encrypted storage for LinkedIn cookies, session tokens, SMTP credentials, and API keys.
+- ICP (Ideal Customer Profile) Builder: Advanced query filters for target Role, Geography, Industry, Company Size, and Tech Stack.
+- Target Lead Ingestion: Support for CSV/JSON batch upload, LinkedIn Search URL processing, and direct Webhook ingestion with deduplication (checking against PostgreSQL within a 90-day window).
+
+#### Module 2: Deep Scraper & Intelligence Ingestion
+- Profile Scraper: Scrapes target LinkedIn bio, work history, skills, and recent posts.
+- Domain & Tech Stack Profiler: Scrapes target company homepage, services, and identifies tech footprints (e.g., React, .NET, AWS, Python, FastAPI).
+- Web News Agent: Queries public web data for recent press releases, funding news, or product launches.
+- Anti-Bot & Proxy Guard: Rotational proxy integration with exponential backoff and request throttling.
+
+#### Module 3: 4-Agent Cognitive Reasoning Core
+- Agent 1 (Scraper & Profiler): Ingests raw data and structures it into vector embeddings stored in Qdrant/Pinecone.
+- Agent 2 (Bottleneck & Gap Identifier): Analyzes target domain/profile to detect missing AI workflows, technical gaps, or operational inefficiencies with 0% hallucination.
+- Agent 3 (Pitch Synthesis Agent): Synthesizes 1-to-1 tailored outreach copy containing:
+  1. Contextual Icebreaker (referencing verified recent posts/news).
+  2. Insight / Gap Observation (quantifiable business inefficiency).
+  3. Soft CTA (invitation to review a custom audit or demo video).
+- Agent 4 (Sentiment & Circuit Breaker): Monitors incoming webhooks/IMAP for replies. Automatically pauses sequences within 3 seconds of a reply and classifies sentiment (Positive, Info Requested, Objection, Not Interested).
+
+#### Module 4: Campaign Execution & Safety Controls
+- Humanized Scheduler: Enforces randomized delays (180 to 480 seconds) between dispatches.
+- Multi-Channel Fallback: Automatically shifts unfulfilled LinkedIn connections to Cold Email sequences.
+- Daily Account Caps: Enforces strict caps per account (max 15–20 LinkedIn messages/day, 50 cold emails/day).
+- Human-in-the-Loop (HITL) Mode: Toggle between 100% Autonomous Mode and Manual Approval Drawer before dispatching.
+
+#### Module 5: Analytics, Webhooks & Commercial Billing
+- Real-Time Webhook Engine: Instantly alerts via Slack, HubSpot CRM, or Calendly upon positive reply detection.
+- Stripe Commercial Billing: Multi-tenant pricing tiers: Starter ($199/mo), Pro ($499/mo), Enterprise ($999/mo) with usage-based credit deduction for lead enrichments.
+
+---
+
+### 4. POSTGRESQL DATABASE SCHEMA (SQLAlchemy / Prisma)
+Implement full models and migrations for:
+- Tenants (tenant_id, company_name, stripe_customer_id, credit_balance, created_at)
+- Campaigns (campaign_id, tenant_id, name, target_icp_json, status, created_at)
+- Leads (lead_id, campaign_id, linkedin_url, corporate_email, status, created_at)
+- Lead_Intelligence (intel_id, lead_id, scraped_raw_data, tech_stack_json, identified_gaps)
+- Outreach_Pitches (pitch_id, lead_id, channel, icebreaker_text, full_body_text, dispatch_status)
+- Engagement_Logs (log_id, pitch_id, event_type, sentiment_label, response_text, timestamp)
+
+---
+
+### 5. UI PAGES & COMPONENTS TO GENERATE
+1. `/` (Public Landing Page): High-converting marketing page with animated hero, interactive ROI calculator, live feature matrix, glowing CTA buttons, and pricing tables.
+2. `/dashboard` (Command Center): Live metrics (Leads Processed, Open Rate, Reply Rate, Booked Calls), animated Agent Reasoning Terminal, and conversion funnel charts.
+3. `/dashboard/campaigns` (Campaign Wizard): Step-by-step wizard for ICP building, list ingestion, schedule controls, and safety caps.
+4. `/dashboard/leads` (Lead Intelligence Feed): Interactive data table with slide-over drawer displaying scraped technical footprints, detected gaps, and 1-click preview/edit of generated pitches.
+5. `/dashboard/settings` (Integrations & Billing): API Key Vault, Proxy configuration, LinkedIn/SMTP credential setup, and Stripe credit management.
+
+---
+
+### 📝 DELIVERABLES EXPECTED
+- Clean, modular, production-ready code following SOLID principles with strict TypeScript types and Python type hints.
+- Complete API route handlers in FastAPI (`main.py`, `routers/`, `agents/`, `models/`).
+- Full Next.js 15 App Router frontend code (`app/`, `components/`, `lib/`).
+- Complete Database migration files (`alembic`/`prisma`) and PostgreSQL schemas (SQLAlchemy/Prisma).
+- Start executing step-by-step, generating production-ready code for backend schemas, agent core, and frontend components immediately.

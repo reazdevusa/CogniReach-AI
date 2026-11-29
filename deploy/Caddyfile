@@ -1,0 +1,36 @@
+# CogniReach AI — edge termination. Caddy obtains+renews Let's Encrypt
+# certificates automatically for both hostnames.
+
+{$APP_DOMAIN} {
+	reverse_proxy frontend:3000
+	encode zstd gzip
+	header {
+		# security headers
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+}
+
+{$API_DOMAIN} {
+	reverse_proxy api:8000
+	encode zstd gzip
+}
+
+# Optional — customer tracking domains. When a tenant sets a custom
+# `tracking_domain` (e.g. track.customer.com) and CNAMEs it to
+# {$API_DOMAIN}, uncomment this block so Caddy issues certs on-demand:
+#
+# :443 {
+# 	tls {
+# 		on_demand
+# 	}
+# 	@api path /api/v1/public/*
+# 	reverse_proxy @api api:8000
+# 	respond "Not found" 404
+# }
+#
+# NOTE: enable an `ask` endpoint in production to prevent abuse — only
+# approve domains you actually expect tenants to configure.

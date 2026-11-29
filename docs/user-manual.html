@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CogniReach AI — Customer User Manual</title>
+<style>
+  :root { --ink:#18181b; --muted:#52525b; --line:#e4e4e7; --accent:#6d28d9; --accent2:#0891b2; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", -apple-system, Helvetica, Arial, sans-serif; color: var(--ink);
+         max-width: 780px; margin: 0 auto; padding: 48px 40px; font-size: 13.5px; line-height: 1.65; }
+  h1 { font-size: 30px; letter-spacing: -0.5px; margin: 0 0 4px; }
+  h2 { font-size: 19px; margin: 42px 0 8px; padding-bottom: 6px; border-bottom: 2px solid var(--accent); page-break-after: avoid; }
+  h3 { font-size: 15px; margin: 22px 0 6px; color: var(--accent); page-break-after: avoid; }
+  p  { margin: 6px 0; }
+  ul, ol { margin: 6px 0 12px; padding-left: 22px; }
+  li { margin: 4px 0; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 12px; background: #f4f4f5;
+         padding: 1px 5px; border-radius: 4px; }
+  .cover { text-align: center; padding: 160px 0 0; page-break-after: always; }
+  .cover .logo { font-size: 44px; font-weight: 800; letter-spacing: -1.5px; }
+  .cover .logo span { color: var(--accent); }
+  .cover .sub { color: var(--muted); font-size: 16px; margin-top: 8px; }
+  .cover .meta { margin-top: 60px; color: var(--muted); font-size: 12px; }
+  .callout { border-left: 3px solid var(--accent); background: #faf5ff; padding: 10px 14px;
+             margin: 12px 0; border-radius: 0 6px 6px 0; page-break-inside: avoid; }
+  .callout.warn { border-color: #d97706; background: #fffbeb; }
+  .callout.tip { border-color: var(--accent2); background: #ecfeff; }
+  .callout b { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 1px;
+               color: var(--accent); margin-bottom: 3px; }
+  .callout.warn b { color: #b45309; } .callout.tip b { color: #0e7490; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 12.5px; }
+  th { text-align: left; background: #f4f4f5; padding: 7px 10px; border-bottom: 2px solid var(--line); }
+  td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .steps { counter-reset: step; margin: 14px 0; padding: 0; list-style: none; }
+  .steps > li { counter-increment: step; position: relative; padding: 10px 14px 10px 46px;
+                border: 1px solid var(--line); border-radius: 8px; margin: 8px 0; page-break-inside: avoid; }
+  .steps > li::before { content: counter(step); position: absolute; left: 12px; top: 10px;
+                        width: 22px; height: 22px; border-radius: 50%; background: var(--accent);
+                        color: #fff; font-size: 12px; font-weight: 700; text-align: center; line-height: 22px; }
+  .steps b.t { display: block; font-size: 14px; }
+  .steps .d { color: var(--muted); font-size: 12.5px; }
+  .kbd { font-family: Consolas, monospace; font-size: 11.5px; border: 1px solid var(--line);
+         border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background:#fafafa; }
+  .toc { columns: 2; column-gap: 40px; font-size: 13px; }
+  .toc a { color: var(--ink); text-decoration: none; }
+  .toc div { margin: 3px 0; }
+  .toc a::after { content: leader(". "); }
+  .footer { margin-top: 60px; padding-top: 14px; border-top: 1px solid var(--line);
+            color: var(--muted); font-size: 11px; text-align: center; }
+  h2 { page-break-before: auto; }
+  .pagebreak { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="logo">CogniReach<span> AI</span></div>
+  <div class="sub">Autonomous B2B Outreach &amp; Sales Intelligence</div>
+  <div class="sub" style="font-size:13px; margin-top:26px;">Customer User Manual</div>
+  <div class="meta">Version 1.0 · October 2026<br>cognireach.ai · support@cognireach.ai</div>
+</div>
+
+<h2>Contents</h2>
+<div class="toc">
+  <div><a href="#s1">1. What CogniReach does</a></div>
+  <div><a href="#s2">2. Signing up &amp; first login</a></div>
+  <div><a href="#s3">3. Your workspace at a glance</a></div>
+  <div><a href="#s4">4. Connect a sending mailbox</a></div>
+  <div><a href="#s5">5. Create a campaign</a></div>
+  <div><a href="#s6">6. Import leads</a></div>
+  <div><a href="#s7">7. The agent pipeline</a></div>
+  <div><a href="#s8">8. Approve &amp; send</a></div>
+  <div><a href="#s9">9. Replies &amp; the circuit breaker</a></div>
+  <div><a href="#s10">10. Meetings &amp; revenue</a></div>
+  <div><a href="#s11">11. Billing &amp; credits</a></div>
+  <div><a href="#s12">12. Team, compliance &amp; settings</a></div>
+  <div><a href="#s13">13. Integrations &amp; API</a></div>
+  <div><a href="#s14">14. FAQ &amp; troubleshooting</a></div>
+</div>
+
+<h2 id="s1">1. What CogniReach does</h2>
+<p>CogniReach AI is an autonomous outreach engine. You tell it <i>who</i> your ideal customers are;
+four AI agents then research each prospect, find evidence-backed business gaps, write a 1-to-1
+personalized message, send it through your own mailbox — and stop the moment a human replies.</p>
+<table>
+  <tr><th>Agent</th><th>What it does</th></tr>
+  <tr><td><b>1 · Profiler</b></td><td>Scrapes the lead's LinkedIn profile, company site and news into a structured intelligence dossier.</td></tr>
+  <tr><td><b>2 · Gap Analyst</b></td><td>Identifies concrete business gaps with verbatim evidence — no hallucinated claims.</td></tr>
+  <tr><td><b>3 · Pitch Synthesizer</b></td><td>Writes the outreach: contextual icebreaker, quantified gap, soft CTA to book a demo.</td></tr>
+  <tr><td><b>4 · Circuit Breaker</b></td><td>Classifies every reply in real time and pauses the sequence within ~3 seconds.</td></tr>
+</table>
+
+<h2 id="s2">2. Signing up &amp; first login</h2>
+<ol class="steps">
+  <li><b class="t">Create your workspace</b><span class="d">Go to the signup page, enter your company name, your name, work email and a 10+ character password. Your workspace is created instantly.</span></li>
+  <li><b class="t">Verify your email</b><span class="d">We email you a verification link (valid 48 h). Clicking it activates your workspace and credits <b>250 free trial credits</b>. Didn't get it? Use "Resend link" on the amber banner in the dashboard.</span></li>
+  <li><b class="t">Follow the launch checklist</b><span class="d">The dashboard shows a live checklist — verify email, connect mailbox, create campaign, import leads, approve a pitch, first send. Each item links to the right page.</span></li>
+</ol>
+<div class="callout tip"><b>Demo mode</b> On the signup page you can also click "Explore in demo mode" to browse a fully-seeded workspace — no account needed. Great for showing stakeholders.</div>
+
+<h2 id="s3">3. Your workspace at a glance</h2>
+<table>
+  <tr><th>Page</th><th>Purpose</th></tr>
+  <tr><td><b>Command Center</b></td><td>Live metrics, agent reasoning terminal, approval drawer, funnel, revenue.</td></tr>
+  <tr><td><b>Campaigns</b></td><td>Create/launch/pause campaigns; the CSV and provider ingest live here.</td></tr>
+  <tr><td><b>Lead Intelligence</b></td><td>Every lead with status, score, dossier, gaps and generated pitches. Export to CSV.</td></tr>
+  <tr><td><b>Approval Drawer</b></td><td>Human-in-the-loop review of drafted pitches before anything sends.</td></tr>
+  <tr><td><b>Reply Inbox</b></td><td>All inbound replies, AI-classified by sentiment, with one-click draft replies.</td></tr>
+  <tr><td><b>Deliverability</b></td><td>Open/reply/bounce rates and per-mailbox health.</td></tr>
+  <tr><td><b>Integrations &amp; Billing</b></td><td>Credentials vault, mailboxes, API keys, team, suppression list, Stripe billing.</td></tr>
+</table>
+
+<h2 id="s4">4. Connect a sending mailbox</h2>
+<p>CogniReach sends from <b>your</b> mailboxes — never from a shared pool. Nothing sends until you connect one.</p>
+<ol class="steps">
+  <li><b class="t">Get a sending domain</b><span class="d">Buy a secondary domain such as <code>getacme.com</code> — never your main corporate domain, so its reputation stays protected.</span></li>
+  <li><b class="t">Create mailboxes</b><span class="d">Google Workspace or Microsoft 365, 2–3 addresses (e.g. <code>jane@getacme.com</code>). For Gmail, enable 2-Step Verification then create an App Password at myaccount.google.com/apppasswords.</span></li>
+  <li><b class="t">Add them in Settings → Sending mailboxes</b><span class="d">Host <code>smtp.gmail.com</code>, port <code>587</code>, your email and app password. Credentials are encrypted in your tenant vault and never shown again. Click the test button to verify.</span></li>
+  <li><b class="t">Set your CAN-SPAM postal address</b><span class="d">Settings → "CAN-SPAM compliance" — a physical address (registered PO box is fine) is required by US law and appears in every footer.</span></li>
+  <li><b class="t">Warm up</b><span class="d">New mailboxes start at ~10–20 emails/day. Daily caps are enforced automatically per mailbox. Plan 2–4 weeks to reach full volume.</span></li>
+</ol>
+<div class="callout warn"><b>Deliverability checklist</b> Publish SPF, DKIM and DMARC records on your sending domain — run Settings → Domain health to verify. Keep bounces under 3%; CogniReach MX-verifies every address before sending and refuses bad ones automatically.</div>
+
+<h2 id="s5">5. Create a campaign</h2>
+<ol class="steps">
+  <li><b class="t">Name it and define the ICP</b><span class="d">Campaigns → wizard: target roles, seniority, industries, company size, keywords. Example: "VP Sales + Founders at 5–200 person B2B agencies doing outbound".</span></li>
+  <li><b class="t">Design the sequence</b><span class="d">Steps with per-step delays and conditions — e.g. email on day 0, follow-up on day 3 <i>only if no reply</i>, another on day 7 <i>only if opened</i>. Conditions are evaluated at send time, so behavior adapts to real engagement.</span></li>
+  <li><b class="t">Set caps</b><span class="d">Daily LinkedIn and email limits keep you inside provider safety thresholds.</span></li>
+  <li><b class="t">Launch</b><span class="d">Campaigns can be paused/resumed any time — pausing halts all queued sends instantly.</span></li>
+</ol>
+
+<h2 id="s6">6. Import leads</h2>
+<table>
+  <tr><th>Method</th><th>How</th></tr>
+  <tr><td><b>CSV upload</b></td><td>Campaign → Upload CSV. Headers: <code>Email, First, Last, Company, Title, Website</code>. Extra columns are kept as lead metadata.</td></tr>
+  <tr><td><b>Licensed providers</b></td><td>Connect your Apollo or People Data Labs key (Settings → Data providers), then pull ICP-matched leads straight into a campaign.</td></tr>
+  <tr><td><b>LinkedIn search</b></td><td>Paste a LinkedIn search URL in campaign settings — matching profiles are scraped into leads.</td></tr>
+  <tr><td><b>REST API</b></td><td><code>POST /api/public/v1/leads</code> with a <code>crk_</code> key — for your own pipelines or Zapier.</td></tr>
+  <tr><td><b>Visitor deanonymization</b></td><td>Point RB2B/Clearbit webhooks at <code>POST /api/public/v1/visitors</code> — identified site visitors become leads automatically.</td></tr>
+  <tr><td><b>Chrome extension</b></td><td>Capture a LinkedIn profile you're viewing into the pipeline in one click.</td></tr>
+</table>
+<div class="callout tip"><b>Automatic hygiene</b> Every lead is deduplicated across your workspace, checked against the suppression list, and MX-verified before any send. Repeats are rejected — you'll never double-email someone.</div>
+
+<h2 id="s7">7. The agent pipeline — what happens automatically</h2>
+<p>Once leads land in an active campaign, the worker pipeline runs without you:</p>
+<ol>
+  <li><b>Profiler</b> builds the intelligence dossier (profile, tech stack, news signals, intent data).</li>
+  <li><b>Gap Analyst</b> extracts evidence-backed gaps; each finding cites its source.</li>
+  <li><b>Pitch Synthesizer</b> writes the personalized message for each sequence step.</li>
+  <li>The pitch lands in the <b>Approval Drawer</b> (HITL mode) or schedules automatically (autonomous mode).</li>
+</ol>
+<p>Each enrichment/pitch consumes credits — watch the balance in the top bar and in Settings → Billing.</p>
+<div class="callout"><b>HITL vs. autonomous</b> Settings → Autonomy level. HITL (recommended to start) requires your click before anything sends. Autonomous lets approved-quality pitches dispatch on a humanized schedule (180–480s jitter between sends).</div>
+
+<h2 id="s8">8. Approve &amp; send</h2>
+<ol class="steps">
+  <li><b class="t">Review pitches</b><span class="d">Approval Drawer (or Command Center widget) shows each drafted pitch with the lead's dossier. Edit any text inline.</span></li>
+  <li><b class="t">Approve or reject</b><span class="d">Approve schedules the send for the step's delay window; reject cancels it and the agent regenerates.</span></li>
+  <li><b class="t">Dispatch happens for you</b><span class="d">Sends rotate across your connected mailboxes, respect daily caps and business hours, add open/click tracking (on your own tracking domain if configured) and include one-click unsubscribe headers.</span></li>
+</ol>
+
+<h2 id="s9">9. Replies &amp; the circuit breaker</h2>
+<p>Inbound replies land in the <b>Reply Inbox</b>, sentiment-classified (positive, objection, not interested,
+out-of-office). The moment a reply arrives, Agent 4 pauses that lead's entire sequence — typically in under
+three seconds — so no automated follow-up ever chases a human conversation.</p>
+<ul>
+  <li>Click a reply to see the full thread and an AI-drafted response — edit and send in one click.</li>
+  <li>Positive replies can fire instant Slack/HubSpot/Zapier webhooks (Settings → Webhooks).</li>
+  <li>Unsubscribes and bounces add the lead to the suppression list automatically — permanently.</li>
+</ul>
+
+<h2 id="s10">10. Meetings &amp; revenue</h2>
+<p>Embed your booking link (Calendly etc.) in pitch CTAs. When a prospect books:</p>
+<ul>
+  <li>The Calendly webhook logs a <code>booked_call</code> event and halts remaining sequence steps instantly.</li>
+  <li>Your admins get an immediate email/Slack notification with the prospect and meeting time.</li>
+  <li>Leads → Meeting lifecycle tracks <b>Booked → Attended → Deal Closed</b> or <b>No-Show</b>. The attendance checker marks meetings attended automatically after they end; flag no-shows manually.</li>
+  <li>The Command Center revenue card and Settings → Billing invoice button let you send Stripe invoices ($1,500 retainers etc.) without leaving the dashboard.</li>
+</ul>
+
+<h2 id="s11">11. Billing &amp; credits</h2>
+<table>
+  <tr><th>Plan</th><th>Price</th><th>Monthly credits</th></tr>
+  <tr><td>Starter</td><td>$199/mo</td><td>500</td></tr>
+  <tr><td>Pro</td><td>$499/mo</td><td>2,000</td></tr>
+  <tr><td>Enterprise</td><td>$999/mo</td><td>6,000</td></tr>
+</table>
+<ul>
+  <li><b>Credits</b> meter enrichment and pitch generation — the ledger in Settings → Billing shows every debit/credit.</li>
+  <li><b>Top-ups</b> are one-off Stripe checkouts; subscriptions renew automatically each billing cycle.</li>
+  <li>At zero credits the pipeline pauses and an upgrade banner appears — nothing sends on borrowed credits.</li>
+  <li>Payment confirmation auto-provisions everything: workspace marked live, welcome credits, welcome email.</li>
+</ul>
+
+<h2 id="s12">12. Team, compliance &amp; settings</h2>
+<ul>
+  <li><b>Team</b> — invite teammates as admin / member / viewer. Members run campaigns; viewers are read-only.</li>
+  <li><b>Suppression list</b> — never-contact registry; unsubscribes and bounces land here automatically, and you can add domains/emails manually.</li>
+  <li><b>Audit log</b> — every sensitive action (credential writes, key creation, role changes) is recorded per workspace.</li>
+  <li><b>Tracking domain</b> — point <code>track.yourdomain.com</code> via CNAME to the API host so open/click tracking runs on your own domain.</li>
+  <li><b>Locale</b> — the globe icon in the top bar switches English ⇄ Español.</li>
+</ul>
+
+<h2 id="s13">13. Integrations &amp; API</h2>
+<ul>
+  <li><b>API keys</b> — Settings → API keys mints <code>crk_</code> keys (shown once) for the REST API at <code>/api/public/v1</code> and the MCP tools endpoint.</li>
+  <li><b>Outbound webhooks</b> — subscribe endpoints to <code>positive_reply</code>, <code>booked_call</code>, <code>sequence_paused</code>, <code>cap_reached</code>. Deliveries are signed and retried.</li>
+  <li><b>Intent data</b> — push Bombora/G2-style signals per lead at <code>POST /api/v1/leads/{id}/intent</code>; they feed pitch context and boost priority score.</li>
+  <li><b>Exports</b> — Lead Intelligence and Reply Inbox have one-click CSV export (name, company, gaps, pitch, status, booking details).</li>
+  <li><b>Setup guides</b> — the in-app Docs page covers mailboxes, warmup, Calendly, tracking domains, Stripe webhooks and API keys.</li>
+</ul>
+
+<h2 id="s14">14. FAQ &amp; troubleshooting</h2>
+<table>
+  <tr><th>Symptom</th><th>What to check</th></tr>
+  <tr><td>No pitches being generated</td><td>Credits balance → 0; platform AI provider key configured by support; campaign is "active" not "draft".</td></tr>
+  <tr><td>Nothing sending</td><td>Mailbox connected and healthy (test it); campaign active; pitches approved (HITL); daily caps not reached; business-hours window.</td></tr>
+  <tr><td>Lead marked "bounced"</td><td>The address failed MX verification — that's the safety gate protecting your sender reputation.</td></tr>
+  <tr><td>Sequence stopped after a reply</td><td>Working as designed — the circuit breaker paused it. Continue the thread manually from Reply Inbox.</td></tr>
+  <tr><td>Meeting booked but lead kept getting emails</td><td>Calendly webhook not wired — see Docs → "Track booked meetings". The wiring halts outreach in &lt;3s.</td></tr>
+  <tr><td>Verification email never arrived</td><td>Spam folder; Resend/domain verification on the platform side; Resend link on the dashboard banner.</td></tr>
+</table>
+
+<div class="callout tip"><b>Support</b> support@cognireach.ai — include your workspace name and the lead/campaign you're asking about. In-app: the lifebuoy "Support" link in the sidebar, or the Docs page for self-serve setup guides.</div>
+
+<div class="footer">CogniReach AI · Customer User Manual v1.0 · Confidential — for licensed customers<br>© 2026 CogniReach AI. All rights reserved.</div>
+
+</body>
+</html>

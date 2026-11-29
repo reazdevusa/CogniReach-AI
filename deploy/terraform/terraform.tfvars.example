@@ -1,0 +1,41 @@
+# Copy to terraform.tfvars and fill in. `terraform.tfvars` is gitignored-adjacent —
+# never commit the real file (it contains secrets).
+
+project_id = "your-gcp-project"
+region     = "us-central1"
+zone       = "us-central1-a"
+
+# Domains — A records must point at the VM's static IP (or set dns_managed_zone
+# to auto-create them in Cloud DNS)
+app_domain = "app.yourdomain.com"
+api_domain = "api.yourdomain.com"
+
+# Repo the VM clones on first boot. Private repo → embed a read-only deploy token:
+# repo_url = "https://<token>@github.com/yourorg/cognireach.git"
+repo_url = "https://github.com/yourorg/cognireach.git"
+
+postgres_password = "long-random-password-here"
+
+# Full backend/.env contents, verbatim. Easiest: keep backend/.env.example handy
+# and paste your filled version between the markers.
+backend_env_content = <<-EOT
+SECRET_KEY=change-me-64-char-random-string
+JWT_ALGORITHM=HS256
+OPENAI_API_KEY=sk-your-key
+STRIPE_SECRET_KEY=sk_live_...
+STRIPE_WEBHOOK_SECRET=whsec_...
+STRIPE_PRICE_STARTER=price_...
+STRIPE_PRICE_PRO=price_...
+STRIPE_PRICE_ENTERPRISE=price_...
+STRIPE_TAX_ENABLED=false
+RESEND_API_KEY=
+APOLLO_API_KEY=
+EOT
+
+# If your domain's DNS lives in Cloud DNS, set the managed zone name to have
+# terraform create the app./api. A records automatically. Otherwise leave empty
+# and add them manually where your DNS is hosted.
+dns_managed_zone = ""
+
+# Lock SSH to your own IP in production:
+# ssh_source_ranges = ["203.0.113.7/32"]
