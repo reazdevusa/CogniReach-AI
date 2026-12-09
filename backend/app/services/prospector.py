@@ -239,18 +239,27 @@ async def _candidates_via_linkedin(query: dict) -> list[ProviderLead]:
     terms = " ".join((query.get("roles") or [])[:4] + (query.get("keywords") or [])[:4]).strip()
     if not terms:
         terms = "founder"
-    search_url = ("https://www.linkedin.com/search/results/people/?keywords="
-                  + re.sub(r"\s+", "%20", terms))
     client = ApifyClientAsync(settings.apify_api_token)
-    run = await client.actor("curious_coder/linkedin-search-scraper").call(
-        run_input={"searchUrls": [search_url], "maxResults": min(query.get("max_results") or 25, 100)}
+    run = await client.actor("johnvc/linkedin-people-search-api").call(
+        run_input={
+            "keywords": terms,
+            "maxResults": min(query.get("max_results") or 25, 100),
+            # Name, headline and employer are enough here, so skip the per-profile read.
+            "enrichProfiles": False,
+        }
     )
     items = [i async for i in client.dataset(run["defaultDatasetId"]).iterate_items()]
-    return [ProviderLead(
-        first_name=i.get("firstName"), last_name=i.get("lastName"),
-        corporate_email=i.get("email"), linkedin_url=i.get("profileUrl") or i.get("linkedinUrl"),
-        title=i.get("title"), company_name=i.get("companyName"),
-    ) for i in items if i.get("profileUrl") or i.get("email")]
+    leads: list[ProviderLead] = []
+    for i in items:
+        if i.get("resultType") == "error" or not i.get("profileUrl"):
+            continue
+        first, _, last = (i.get("fullName") or "").partition(" ")
+        leads.append(ProviderLead(
+            first_name=first or None, last_name=last or None,
+            corporate_email=None, linkedin_url=i["profileUrl"],
+            title=i.get("currentTitle") or i.get("headline"), company_name=i.get("currentCompany"),
+        ))
+    return leads
 
 
 SITE_EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
